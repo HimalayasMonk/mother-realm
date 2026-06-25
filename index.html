@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirmal Collective — Mother Realm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght=0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+    
+    :root {
+      --bg-palace: #f9f7f2;       /* Museum-grade warm archival paper */
+      --tsar-black: #111111;      /* Crisp, high-contrast premium black */
+      --romanov-gold: #c39b50;    /* Muted, refined metallic gold leaf */
+      --velvet-crimson: #801823;  /* Sophisticated burgundy wine */
+      --royal-creme: #fcfbfa;     /* Crisp ivory porcelain tint */
+    }
+
+    body { 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+      background-color: var(--bg-palace);
+      color: var(--tsar-black);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tsar-title {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.25em;
+    }
+
+    .imperial-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .monastery-card {
+      background: #ffffff;
+      border: 1px solid rgba(195, 155, 80, 0.25);
+      border-radius: 4px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.015);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .monastery-card:hover {
+      border-color: var(--romanov-gold);
+      box-shadow: 0 30px 70px rgba(17, 17, 17, 0.04);
+    }
+
+    .tsar-btn {
+      font-family: 'Cinzel', Georgia, serif;
+      background: var(--tsar-black);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--tsar-black);
+      border-radius: 2px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .tsar-btn:hover {
+      background: transparent;
+      color: var(--tsar-black);
+      border-color: var(--tsar-black);
+    }
+
+    .tsar-btn-primary {
+      background: var(--velvet-crimson);
+      border-color: var(--velvet-crimson);
+    }
+
+    .tsar-btn-primary:hover {
+      background: var(--tsar-black);
+      border-color: var(--tsar-black);
+      color: #ffffff;
+    }
+
+    .tsar-input {
+      width: 100%;
+      padding: 1.2rem;
+      background: var(--royal-creme);
+      border: 1px solid rgba(195, 155, 80, 0.2);
+      color: var(--tsar-black);
+      border-radius: 2px;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .tsar-input:focus {
+      border-color: var(--tsar-black);
+      background: #ffffff;
+      box-shadow: 0 0 0 1px var(--tsar-black);
+    }
+  </style>
+</head>
+<body class="py-12 md:py-24 px-4">
+
+  <div id="login" class="min-h-[60vh] flex items-center justify-center">
+    <div class="monastery-card w-full max-w-md bg-white">
+      <p class="tsar-title text-[9px] uppercase text-[var(--romanov-gold)] font-bold text-center mb-2">HIMALAYAS MONK</p>
+      <h1 class="tsar-title text-xl font-bold text-center mb-12 uppercase text-neutral-900 tracking-[0.2em]">Mother Realm</h1>
+      
+      <div class="space-y-6 mb-10 text-left">
+        <div>
+          <label class="tsar-title text-[9px] text-stone-400 uppercase block mb-2">Imperial Identity</label>
+          <input id="nick" class="tsar-input text-base placeholder:text-neutral-300" placeholder="Your Spiritual Name">
+        </div>
+        <div>
+          <label class="tsar-title text-[9px] text-stone-400 uppercase block mb-2">The Royal Cipher</label>
+          <input id="pass" type="password" class="tsar-input placeholder:text-neutral-300" placeholder="••••••••">
+        </div>
+      </div>
+      
+      <button id="enter" class="tsar-btn tsar-btn-primary w-full">Ascend to Realm</button>
+      <p id="err" class="text-xs mt-5 text-center text-[var(--velvet-crimson)] tsar-title tracking-widest italic hidden"></p>
+    </div>
+  </div>
+
+  <div id="app" class="hidden max-w-2xl mx-auto w-full">
+    
+    <header class="border-b border-stone-200 pb-8 mb-16 flex justify-between items-baseline">
+      <div>
+        <h2 class="imperial-serif text-4xl font-normal tracking-wide text-neutral-900">
+          Welcome, <span id="who" class="text-[var(--velvet-crimson)] italic"></span>
+        </h2>
+        <p class="tsar-title text-[9px] uppercase font-bold text-[var(--romanov-gold)] mt-2">You are returning home.</p>
+      </div>
+      <button id="out" class="tsar-title text-[10px] text-stone-400 hover:text-[var(--velvet-crimson)] font-bold transition-colors">See you soon</button>
+    </header>
+
+    <div class="space-y-16">
+      
+      <div class="monastery-card bg-white">
+        <div class="tsar-title text-[10px] font-bold uppercase text-[var(--romanov-gold)] mb-4">Share Vibes & Reflections</div>
+        <textarea id="txt" class="imperial-serif text-xl tsar-input h-24 mb-4 resize-none placeholder:text-neutral-300 placeholder:italic bg-transparent border-0 !p-0 border-b border-stone-100 rounded-none focus:box-shadow-none focus:border-stone-400" maxlength="1000" placeholder="Proclaim your truth beautifully..."></textarea>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-between sm:items-center">
+          <label class="tsar-title text-[9px] font-bold text-stone-500 hover:text-black cursor-pointer border border-stone-200 px-4 py-2 rounded tracking-widest transition-colors inline-block text-center bg-[var(--royal-creme)]">
+            📷 CHOOSE IMAGE / VIDEO FILE
+            <input type="file" id="media-file" accept="image/*,video/*" class="hidden">
+          </label>
+          <button id="share" class="tsar-btn tsar-btn-primary">Behold this</button>
+        </div>
+        <p id="file-chosen" class="text-[9px] tsar-title text-[var(--romanov-gold)] mt-3 italic hidden"></p>
+      </div>
+
+      <div>
+         <div id="spacer-top" style="height: 0px;"></div>
+         <div id="feed" class="space-y-16"></div>
+         <div id="spacer-bottom" style="height: 0px;"></div>
+      </div>
+
+    </div>
+
+    <footer class="mt-40 text-center tsar-title text-[9px] text-stone-400 border-t border-stone-200 pt-16">
+      Noble resonance at holy lotus feet of Adi Shakti Shri Mataji Nirmala Devi • Mother Realm • Live Since 2026
+    </footer>
+  </div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp, getDocs, getDoc, doc, setDoc, deleteDoc, updateDoc, query, orderBy, limit, startAfter, endBefore, limitToLast, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD-Phu_FL8rFQCckI3CJuVi5Q3HDMTSc58",
+  authDomain: "smndusangha.firebaseapp.com",
+  projectId: "smndusangha",
+  storageBucket: "smndusangha.appspot.com",
+  messagingSenderId: "167553761233",
+  appId: "1:167553761233:web:09d6659be661d365272af0"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let user = localStorage.getItem('nc_user')||'';
+let uid = localStorage.getItem('nc_uid')||'';
+const $ = s=>document.querySelector(s);
+
+function esc(s){
+  return (s||'').replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+async function hashPass(p){
+  const enc = new TextEncoder().encode(p);
+  const buf = await crypto.subtle.digest('SHA-256', enc);
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+const PAGE_SIZE = 5; 
+let dynamicRowHeight = 520; // FIXED: Increased default baseline calculation buffer to minimize layout shift feedback loops
+let loadedPosts = []; 
+let firstDoc = null;
+let lastDoc = null;
+let isLoading = false;
+let hasMoreBottom = true;
+
+let globalTopOffsetIndex = 0;
+let globalBottomOffsetIndex = 0;
+
+async function login(){
+ const nick = $('#nick').value.trim();
+ const pass = $('#pass').value;
+ $('#err').classList.add('hidden');
+ if(nick.length<2) return showErr('Decree too brief');
+ if(pass.length<3) return showErr('Incomplete parameters');
+ $('#enter').disabled=true;
+ try{
+  const id = nick.toLowerCase().replace(/\s+/g,'');
+  const ref = doc(db,'sangha_users',id);
+  const snap = await getDoc(ref);
+  const passHash = await hashPass(pass);
+  
+  if(snap.exists()) {
+    const userData = snap.data();
+    if(userData.password !== undefined) {
+      if(userData.password !== pass) return showErr('The gates remain closed');
+      await setDoc(ref, { nick, passwordHash: passHash, created: userData.created || Date.now() });
+    } 
+    else if(userData.passwordHash !== passHash) {
+      return showErr('The gates remain closed');
+    }
+  } else {
+    await setDoc(ref,{nick, passwordHash: passHash, created:Date.now()});
+  }
+  
+  user=nick; uid=id;
+  localStorage.setItem('nc_user',user); localStorage.setItem('nc_uid',uid);
+  startApp();
+ }catch(e){ console.error(e); showErr('Misalignment in connectivity'); }
+ finally{ $('#enter').disabled=false; }
+}
+function showErr(m){ $('#err').textContent=m; $('#err').classList.remove('hidden'); }
+
+function setupFeedInteractions() {
+  $('#feed').onclick = async (e) => {
+    const target = e.target.closest('button');
+    if(!target) return;
+    const id = target.dataset.id;
+    if(!id) return;
+
+    const ref = doc(db, 'posts', id);
+    const itemIndex = loadedPosts.findIndex(p => p.id === id);
+    if(itemIndex === -1) return;
+    
+    if(target.classList.contains('love')) {
+      const loves = loadedPosts[itemIndex].data.loves || [];
+      const loved = loves.includes(uid);
+      await updateDoc(ref, {loves: loved ? arrayRemove(uid) : arrayUnion(uid)});
+      loadedPosts[itemIndex].data.loves = loved ? loves.filter(x => x !== uid) : [...loves, uid];
+      renderFeed();
+    }
+    
+    if(target.classList.contains('send')) {
+      const inp = $(`input.cmt[data-id="${id}"]`);
+      const txt = inp.value.trim();
+      if(!txt) return;
+      const newComment = {author: user, text: txt, ts: Date.now()};
+      await updateDoc(ref, {comments: arrayUnion(newComment)});
+      const comments = loadedPosts[itemIndex].data.comments || [];
+      loadedPosts[itemIndex].data.comments = [...comments, newComment];
+      inp.value = '';
+      renderFeed();
+    }
+    
+    if(target.classList.contains('del')) {
+      if(confirm('Dissolve this observation back into nothingness?')) {
+        await deleteDoc(ref);
+        loadedPosts = loadedPosts.filter(p => p.id !== id);
+        if(loadedPosts.length === 0) { resetFeedState(); } else { renderFeed(); }
+      }
+    }
+    
+    if(target.classList.contains('edit')) {
+      const sourceTxt = target.dataset.txt ? decodeURIComponent(target.dataset.txt) : (loadedPosts[itemIndex].data.content || '');
+      const encodingPrompt = prompt('Re-frame current observation:', sourceTxt);
+      if(encodingPrompt != null) {
+        const nt = encodingPrompt.trim();
+        await updateDoc(ref, {content: nt});
+        loadedPosts[itemIndex].data.content = nt;
+        renderFeed();
+      }
+    }
+  };
+}
+
+function renderFeed() {
+  const container = $('#feed');
+  container.innerHTML = '';
+  
+  $('#spacer-top').style.height = `${globalTopOffsetIndex * dynamicRowHeight}px`;
+  $('#spacer-bottom').style.height = `${globalBottomOffsetIndex * dynamicRowHeight}px`;
+
+  const fragment = document.createDocumentFragment();
+
+  loadedPosts.forEach(item => {
+    const p = item.data;
+    const mine = p.authorId === uid;
+    const loves = p.loves || [];
+    const loved = loves.includes(uid);
+    const comments = p.comments || [];
+    
+    let dynamicMediaTag = '';
+    if (p.mediaUrl) {
+      const isVideo = p.mediaUrl.match(/\.(mp4|webm|ogg|mov|mkv|avi|flv|wmv)/i) || p.mediaUrl.includes('/video/upload/');
+      
+      if (isVideo) {
+        dynamicMediaTag = `
+          <div class="w-full overflow-hidden bg-black rounded mb-5 aspect-square relative">
+            <video src="${p.mediaUrl}" controls playsinline preload="metadata" class="w-full h-full object-contain"></video>
+          </div>`;
+      } else {
+        dynamicMediaTag = `
+          <div class="w-full overflow-hidden bg-neutral-50 border border-stone-100 rounded mb-5 aspect-square">
+            <img src="${p.mediaUrl}" alt="Reflected Insight" class="w-full h-full object-cover" loading="lazy">
+          </div>`;
+      }
+    }
+
+    const div = document.createElement('div');
+    div.className = 'monastery-card bg-white';
+    div.innerHTML = `
+    <div class="flex justify-between items-baseline pb-3 border-b border-stone-100 mb-4">
+      <div class="tsar-title text-[10px] font-bold text-[var(--romanov-gold)] uppercase">${esc(p.author)}</div>
+      <div class="flex gap-5 tsar-title text-[10px] text-stone-300 font-bold">
+        ${mine ? `
+          <button data-id="${item.id}" data-txt="${encodeURIComponent(p.content || '')}" class="edit hover:text-stone-700 transition-colors">Edit</button> 
+          <button data-id="${item.id}" class="del hover:text-[var(--velvet-crimson)] transition-colors">Clear</button>
+        ` : ''}
+      </div>
+    </div>
+    
+    ${dynamicMediaTag}
+    
+    <div class="mb-5 imperial-serif text-2xl md:text-3xl font-normal leading-relaxed tracking-wide text-neutral-900">${esc(p.content || '')}</div>
+    
+    <div class="flex items-center mb-6">
+      <button data-id="${item.id}" class="love tsar-title text-[9px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all ${loved ? 'text-[var(--velvet-crimson)]' : 'text-stone-400 hover:text-stone-700'}">
+        <span>Honor Reflection</span> <span class="opacity-60">(${loves.length ? loves.length : '0'})</span>
+      </button>
+    </div>
+    
+    <div class="pl-5 border-l-2 border-stone-100/80 space-y-3.5">
+      <div class="space-y-3">
+        ${comments.length === 0 ? `<p class="tsar-title text-[9px] text-stone-300 italic tracking-wide">The assembly is silent.</p>` : ''}
+        ${comments.map(c => `
+          <div class="text-sm pb-1 last:pb-0">
+            <span class="tsar-title text-[9px] font-bold text-[var(--romanov-gold)] inline mr-2 uppercase">${esc(c.author)}</span> 
+            <span class="imperial-serif text-xl text-neutral-800 font-normal leading-normal inline-block">${esc(c.text)}</span>
+          </div>
+        `).join('')}
+      </div>
+      
+      <div class="flex gap-3 items-center pt-2 border-t border-stone-50/60">
+        <input data-id="${item.id}" class="cmt tsar-input !py-1.5 !px-0 bg-transparent border-0 border-b border-transparent focus:border-stone-300 focus:box-shadow-none rounded-none imperial-serif text-lg placeholder:text-stone-300 transition-all" placeholder="Add a noble resonance ...">
+        <button data-id="${item.id}" class="send tsar-title text-[9px] text-stone-400 hover:text-neutral-900 font-bold transition-colors uppercase tracking-widest pl-2">Offer</button>
+      </div>
+    </div>`;
+    fragment.appendChild(div);
+  });
+
+  container.appendChild(fragment);
+
+  if(container.children.length > 0) {
+    let totalHeight = 0;
+    for(let i=0; i < container.children.length; i++) {
+      totalHeight += container.children[i].offsetHeight;
+    }
+    dynamicRowHeight = Math.round(totalHeight / container.children.length) || 520;
+  }
+}
+
+function enforceMemoryCap(direction) {
+  const MAX_RETAINED_ITEMS = PAGE_SIZE * 3; 
+  if (loadedPosts.length > MAX_RETAINED_ITEMS) {
+    const itemsToRemove = loadedPosts.length - MAX_RETAINED_ITEMS;
+    if (direction === 'down') {
+      loadedPosts = loadedPosts.slice(-MAX_RETAINED_ITEMS);
+      globalTopOffsetIndex += itemsToRemove;
+    } else if (direction === 'up') {
+      loadedPosts = loadedPosts.slice(0, MAX_RETAINED_ITEMS);
+      globalBottomOffsetIndex += itemsToRemove;
+      hasMoreBottom = true; 
+    }
+  }
+  if (loadedPosts.length > 0) {
+    firstDoc = loadedPosts[0].snap;
+    lastDoc = loadedPosts[loadedPosts.length - 1].snap;
+  }
+}
+
+async function fetchNextPage() {
+  if (isLoading || !hasMoreBottom) return;
+  isLoading = true;
+  try {
+    let q = query(collection(db, 'posts'), orderBy('ts', 'desc'), limit(PAGE_SIZE));
+    if (lastDoc) {
+      q = query(collection(db, 'posts'), orderBy('ts', 'desc'), startAfter(lastDoc), limit(PAGE_SIZE));
+    }
+    const snap = await getDocs(q);
+    if (!snap.empty) {
+      firstDoc = firstDoc || snap.docs[0];
+      let incomingCount = 0;
+      snap.forEach(d => {
+        if(!loadedPosts.some(p => p.id === d.id)) {
+          loadedPosts.push({ id: d.id, data: d.data(), snap: d });
+          incomingCount++;
+        }
+      });
+      globalBottomOffsetIndex = Math.max(0, globalBottomOffsetIndex - incomingCount);
+      enforceMemoryCap('down');
+      renderFeed();
+    } else {
+      hasMoreBottom = false;
+    }
+  } catch(e) { console.error(e); }
+  isLoading = false;
+}
+
+async function fetchPreviousPage() {
+  if (isLoading || !firstDoc || globalTopOffsetIndex === 0) return;
+  isLoading = true;
+  try {
+    const q = query(collection(db, 'posts'), orderBy('ts', 'desc'), endBefore(firstDoc), limitToLast(PAGE_SIZE));
+    const snap = await getDocs(q);
+    if (!snap.empty) {
+      const prevItems = [];
+      let incomingCount = 0;
+      snap.forEach(d => {
+        prevItems.push({ id: d.id, data: d.data(), snap: d });
+        incomingCount++;
+      });
+      loadedPosts = [...prevItems, ...loadedPosts];
+      globalTopOffsetIndex = Math.max(0, globalTopOffsetIndex - incomingCount);
+      enforceMemoryCap('up');
+      const oldHeight = document.documentElement.scrollHeight;
+      renderFeed();
+      const newHeight = document.documentElement.scrollHeight;
+      window.scrollBy(0, newHeight - oldHeight);
+    }
+  } catch(e) { console.error(e); }
+  isLoading = false;
+}
+
+function handleScroll() {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const windowHeight = window.innerHeight;
+  const docHeight = document.documentElement.scrollHeight;
+
+  if (docHeight - scrollTop <= windowHeight + 350) {
+    fetchNextPage();
+  }
+  if (scrollTop <= 100) {
+    fetchPreviousPage();
+  }
+}
+
+function resetFeedState() {
+  loadedPosts = [];
+  firstDoc = null;
+  lastDoc = null;
+  globalTopOffsetIndex = 0;
+  globalBottomOffsetIndex = 0;
+  hasMoreBottom = true;
+  $('#spacer-top').style.height = '0px';
+  $('#spacer-bottom').style.height = '0px';
+  fetchNextPage();
+}
+
+function startApp(){
+ $('#login').classList.add('hidden');
+ $('#app').classList.remove('hidden');
+ $('#who').textContent=user;
+ setupFeedInteractions();
+ let scrollTimer; window.onscroll = ()=>{ clearTimeout(scrollTimer); scrollTimer = setTimeout(()=>handleScroll(), 80); };
+ resetFeedState();
+}
+
+$('#media-file').onchange = (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    $('#file-chosen').textContent = `Attachment Prepared: ${file.name}`;
+    $('#file-chosen').classList.remove('hidden');
+  }
+};
+
+// Actions and Event Bindings
+$('#enter').onclick=login;
+$('#out').onclick=()=>{ localStorage.clear(); location.reload(); };
+
+$('#share').onclick=async()=>{
+ const txt=$('#txt').value.trim();
+ const rawFile=$('#media-file').files[0];
+ 
+ if(!txt && !rawFile) return alert("Please offer either a visual reflection or written phrase.");
+ 
+ $('#share').disabled = true;
+ $('#share').textContent = "Ascending...";
+ 
+ try {
+   let mediaUrl = '';
+   
+   if (rawFile) {
+     const CLOUD_NAME = 'dkeaao9ey'; 
+     const UPLOAD_PRESET = 'zhd8ijya'; 
+     
+     const isVideo = rawFile.type.startsWith('video/');
+     const resourceType = isVideo ? 'video' : 'image';
+     
+     const formData = new FormData();
+     formData.append('file', rawFile);
+     formData.append('upload_preset', UPLOAD_PRESET);
+     
+     const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${resourceType}/upload`, {
+       method: 'POST',
+       body: formData
+     });
+     
+     const jsonResult = await response.json();
+     if(response.ok) {
+       mediaUrl = jsonResult.secure_url;
+     } else {
+       throw new Error(jsonResult.error?.message || "Cloudinary channel rejected image processing.");
+     }
+   }
+   
+   const payload = {
+     author: user,
+     authorId: uid,
+     content: txt,
+     mediaUrl: mediaUrl,
+     ts: serverTimestamp()
+   };
+   
+   await addDoc(collection(db,'posts'), payload);
+   
+   $('#txt').value='';
+   $('#media-file').value='';
+   $('#file-chosen').classList.add('hidden');
+   resetFeedState();
+ } catch (err) {
+   console.error("Transcendence Error:", err);
+   alert("Transmission failed: " + err.message);
+ } finally {
+   $('#share').disabled = false;
+   $('#share').textContent = "Behold this";
+ }
+};
+
+if(user) startApp();
+</script>
+</body>
+</html>
